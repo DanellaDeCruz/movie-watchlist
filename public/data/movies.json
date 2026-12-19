@@ -1,0 +1,17 @@
+[
+  { "id": "m01", "title": "Inception", "genre": "Sci-Fi", "year": 2010, "runtime": 148, "rating": 9, "watched": true, "description": "A thief who steals secrets through dreams is offered a chance to plant an idea instead." },
+  { "id": "m02", "title": "Spirited Away", "genre": "Animation", "year": 2001, "runtime": 125, "rating": 10, "watched": true, "description": "A girl trapped in a world of spirits works in a bathhouse to free her parents." },
+  { "id": "m03", "title": "The Grand Budapest Hotel", "genre": "Comedy", "year": 2014, "runtime": 99, "rating": 8, "watched": true, "description": "A concierge and his lobby boy are caught up in the theft of a priceless painting." },
+  { "id": "m04", "title": "Parasite", "genre": "Thriller", "year": 2019, "runtime": 132, "rating": 9, "watched": true, "description": "A poor family schemes its way into working for a wealthy household." },
+  { "id": "m05", "title": "Mad Max: Fury Road", "genre": "Action", "year": 2015, "runtime": 120, "rating": 8, "watched": true, "description": "A drifter and a rebel commander flee across the desert from a warlord." },
+  { "id": "m06", "title": "Get Out", "genre": "Horror", "year": 2017, "runtime": 104, "rating": 8, "watched": true, "description": "A young man visits his girlfriend's family and uncovers a disturbing secret." },
+  { "id": "m07", "title": "La La Land", "genre": "Romance", "year": 2016, "runtime": 128, "rating": 7, "watched": true, "description": "A jazz pianist and an aspiring actress fall in love while chasing their dreams in Los Angeles." },
+  { "id": "m08", "title": "The Shawshank Redemption", "genre": "Drama", "year": 1994, "runtime": 142, "rating": null, "watched": false, "description": "Two imprisoned men form a friendship over many years in a state penitentiary." },
+  { "id": "m09", "title": "Interstellar", "genre": "Sci-Fi", "year": 2014, "runtime": 169, "rating": null, "watched": false, "description": "Explorers travel through a wormhole in search of a new home for humanity." },
+  { "id": "m10", "title": "Coco", "genre": "Animation", "year": 2017, "runtime": 105, "rating": null, "watched": false, "description": "A boy who dreams of being a musician journeys into the Land of the Dead." },
+  { "id": "m11", "title": "Knives Out", "genre": "Thriller", "year": 2019, "runtime": 130, "rating": null, "watched": false, "description": "A detective investigates the death of a wealthy crime novelist and his scheming family." },
+  { "id": "m12", "title": "John Wick", "genre": "Action", "year": 2014, "runtime": 101, "rating": null, "watched": false, "description": "A retired hitman returns to the underworld to hunt the men who wronged him." },
+  { "id": "m13", "title": "A Quiet Place", "genre": "Horror", "year": 2018, "runtime": 90, "rating": null, "watched": false, "description": "A family must live in silence to hide from creatures that hunt by sound." },
+  { "id": "m14", "title": "Paddington 2", "genre": "Comedy", "year": 2017, "runtime": 103, "rating": null, "watched": false, "description": "Paddington is wrongly jailed and must clear his name and find a stolen book." },
+  { "id": "m15", "title": "Pride & Prejudice", "genre": "Romance", "year": 2005, "runtime": 129, "rating": null, "watched": false, "description": "Elizabeth Bennet clashes with the proud Mr Darcy in Regency-era England." }
+]
