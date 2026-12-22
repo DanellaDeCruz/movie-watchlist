@@ -1,0 +1,31 @@
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+}
+
+.movie-card-title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.movie-card-title a {
+  color: #1d4ed8;
+}
+
+.movie-card-meta {
+  margin: 0;
+  color: #4b5563;
+}
+
+/* margin-top: auto lines the footers up when titles wrap onto two lines */
+.movie-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}

@@ -1,0 +1,18 @@
+.error-message {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 4px solid #b91c1c;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.error-message p {
+  margin: 0;
+}
+
+.error-message button {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
