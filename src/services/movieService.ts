@@ -15,7 +15,11 @@ function delay(ms: number = DELAY_MS): Promise<void> {
 
 async function loadMovies(): Promise<Movie[]> {
   if (movies) return movies
-  const response = await fetch(DATA_URL)
+  // fetch only rejects when the request can't be made at all, e.g. when offline
+  const response = await fetch(DATA_URL).catch(() => {
+    throw new Error('Could not load movies. Check your connection and try again.')
+  })
+  // An HTTP error such as 404 doesn't reject, so it is checked separately
   if (!response.ok) {
     throw new Error(`Could not load movies (HTTP ${response.status})`)
   }
