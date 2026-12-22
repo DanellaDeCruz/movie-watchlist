@@ -7,7 +7,7 @@ function MovieDetailPage() {
   return (
     <section>
       <h1>Movie details</h1>
-      {/* TODO (Day 4): load the movie with getMovieById(id) */}
+      {/*load the movie with getMovieById(id) */}
       <p>Details for movie {id} will appear here.</p>
       <Link to={`/movies/${id}/edit`}>Edit</Link>
     </section>

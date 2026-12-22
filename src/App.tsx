@@ -15,7 +15,7 @@ function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="movies" element={<MoviesPage />} />
-        {/* TODO (Day 5): wrap 'new' and ':id/edit' in a ProtectedRoute */}
+        {/*wrap 'new' and ':id/edit' in a ProtectedRoute */}
         <Route path="movies/new" element={<AddMoviePage />} />
         <Route path="movies/:id" element={<MovieDetailPage />} />
         <Route path="movies/:id/edit" element={<EditMoviePage />} />

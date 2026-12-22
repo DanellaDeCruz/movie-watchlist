@@ -1,11 +1,11 @@
 import type { Movie, MovieInput } from '../types/movie'
 
-// BASE_URL is '/movie-watchlist/' on GitHub Pages and '/' in dev, so this path works in both.
+// BASE_URL is the 'base' value from vite.config.ts ('/movie-watchlist/'), in dev and on GitHub Pages.
 // The JSON path is defined once, here only.
 const DATA_URL = `${import.meta.env.BASE_URL}data/movies.json`
 const DELAY_MS = 400
 
-// In-memory "database". Null until the JSON has been loaded once.
+// In memory "database". Null until the JSON has been loaded once.
 // Changes live here until the page is refreshed, then the JSON is loaded again.
 let movies: Movie[] | null = null
 

@@ -1,4 +1,4 @@
-/* Basic layout only. Full responsive styling comes on Day 9. */
+/* Basic layout */
 .layout {
   display: flex;
   flex-direction: column;
@@ -51,7 +51,7 @@
   text-decoration: none;
 }
 
-/* NavLink adds the 'active' class to the link for the current page */
+/*'active' class to the link for the current page */
 .nav-list a.active {
   color: #fff;
   font-weight: 700;
