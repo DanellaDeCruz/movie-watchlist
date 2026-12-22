@@ -1,32 +1,56 @@
-# React + TypeScript + Vite
+# Movie Watchlist
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A single page application for tracking movies to watch and rating the ones already seen. Built with React and TypeScript for 5COSC026W Advanced Client-Side Development.
 
-Currently, two official plugins are available:
+**Live site:** https://danelladecruz.github.io/movie-watchlist/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup
 
-## React Compiler
+Requires [Node.js](https://nodejs.org/) (developed with version 26).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+git clone https://github.com/DanellaDeCruz/movie-watchlist.git
+cd movie-watchlist
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Running the app
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:5173/movie-watchlist/
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm test` | Runs the tests once |
+| `npm run build` | Type-checks and builds for production |
+| `npm run preview` | Serves the production build locally |
+| `npm run lint` | Checks the code with Oxlint |
+
+## Testing
+
+Tests use Vitest with React Testing Library and run in a simulated browser (jsdom). The configuration is in the `test` section of `vite.config.ts`, and `src/test/setup.ts` adds the DOM matchers.
+
+## Data structure
+
+The movies are stored in `public/data/movies.json` as an array of records:
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | string | Unique identifier |
+| `title` | string | Movie title |
+| `genre` | string | One of the genres listed in `src/types/movie.ts` |
+| `year` | number | Release year |
+| `runtime` | number | Length in minutes |
+| `rating` | number or null | Rating out of 10, or `null` if not rated yet |
+| `watched` | boolean | Whether the movie has been watched |
+| `description` | string | Short summary |
+
+Changes made in the app are kept in memory only and reset when the page is refreshed.
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds and publishes the app to GitHub Pages. The app uses `HashRouter` so that routes still work when a page is refreshed on static hosting.
