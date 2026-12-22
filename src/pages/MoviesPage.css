@@ -1,0 +1,9 @@
+/* Fits as many 16rem columns as the screen allows, down to one on mobile */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

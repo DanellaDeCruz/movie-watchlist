@@ -1,0 +1,14 @@
+.movie-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.movie-facts dt {
+  font-weight: 600;
+}
+
+.movie-facts dd {
+  margin: 0;
+}
