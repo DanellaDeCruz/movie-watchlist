@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ChangeEvent, FocusEvent, SubmitEvent } from 'react'
-import { Navigate } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 import Button from '../components/Button'
 import ErrorMessage from '../components/ErrorMessage'
 import FormField from '../components/FormField'
@@ -13,6 +13,10 @@ function LoginPage() {
   const session = useAuthStore((state) => state.session)
   const login = useAuthStore((state) => state.login)
 
+  // ProtectedRoute passes on the page the user was trying to open
+  const location = useLocation()
+  const returnTo = (location.state as { from?: string } | null)?.from ?? '/movies'
+
   // Only this page needs the form values, so they stay in local state
   const [values, setValues] = useState({ email: '', password: '' })
   const [touched, setTouched] = useState({ email: false, password: false })
@@ -24,7 +28,7 @@ function LoginPage() {
   const isValid = Object.keys(errors).length === 0
 
   // Runs after a successful login, and if a logged-in user opens this page
-  if (session) return <Navigate to="/movies" replace />
+  if (session) return <Navigate to={returnTo} replace />
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const { name, value } = event.target

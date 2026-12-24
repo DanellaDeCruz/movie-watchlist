@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout'
+import ProtectedRoute from './components/ProtectedRoute'
 import AddMoviePage from './pages/AddMoviePage'
 import EditMoviePage from './pages/EditMoviePage'
 import HomePage from './pages/HomePage'
@@ -15,10 +16,12 @@ function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="movies" element={<MoviesPage />} />
-        {/*wrap 'new' and ':id/edit' in a ProtectedRoute */}
-        <Route path="movies/new" element={<AddMoviePage />} />
         <Route path="movies/:id" element={<MovieDetailPage />} />
-        <Route path="movies/:id/edit" element={<EditMoviePage />} />
+        {/* Only logged-in users can reach these */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="movies/new" element={<AddMoviePage />} />
+          <Route path="movies/:id/edit" element={<EditMoviePage />} />
+        </Route>
         <Route path="login" element={<LoginPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
