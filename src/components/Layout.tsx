@@ -1,4 +1,7 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router'
+import { useSessionExpiry } from '../hooks/useSessionExpiry'
+import { useAuthStore } from '../store/authStore'
+import Button from './Button'
 import './Layout.css'
 
 import type { MouseEvent } from 'react'
@@ -11,6 +14,16 @@ function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 function Layout() {
+  const session = useAuthStore((state) => state.session)
+  const logout = useAuthStore((state) => state.logout)
+  const navigate = useNavigate()
+  useSessionExpiry()
+
+  function handleLogout() {
+    logout()
+    navigate('/login')
+  }
+
   return (
     <div className="layout">
       {/* Lets keyboard users jump past the navigation straight to the page content */}
@@ -38,7 +51,13 @@ function Layout() {
               <NavLink to="/movies/new">Add movie</NavLink>
             </li>
             <li>
-              <NavLink to="/login">Log in</NavLink>
+              {session ? (
+                <Button variant="secondary" onClick={handleLogout}>
+                  Log out
+                </Button>
+              ) : (
+                <NavLink to="/login">Log in</NavLink>
+              )}
             </li>
           </ul>
         </nav>
