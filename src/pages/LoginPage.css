@@ -1,0 +1,14 @@
+.login-page {
+  max-width: 26rem;
+}
+
+.login-demo {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #1d4ed8;
+  background: #eff6ff;
+}
+
+.login-form {
+  display: grid;
+  gap: 1rem;
+}
