@@ -51,6 +51,14 @@ The movies are stored in `public/data/movies.json` as an array of records:
 
 Changes made in the app are kept in memory only and reset when the page is refreshed.
 
+## Authentication and security
+
+Login is simulated. The demo account is shown on the login page, and adding or editing a movie requires logging in. Do not enter a real password.
+
+- **Session:** a successful login creates a random token that lasts one hour. It is kept in the Zustand store and copied to `sessionStorage`, so it survives a refresh and is removed when the tab is closed. The password is never stored.
+- **Token storage risk:** any JavaScript running on the page can read `sessionStorage`, so a cross-site scripting (XSS) attack could steal the token. React escapes text by default, which lowers this risk but does not remove it. A real application would use an `HttpOnly` cookie set by a server, which scripts cannot read, along with protection against cross-site request forgery (CSRF).
+- **Limits of client-side checks:** the demo password is in the code sent to the browser, and protected routes only hide pages. Someone could create a fake session in their own browser. A real server would check the password and verify the token on every request.
+
 ## Deployment
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds and publishes the app to GitHub Pages. The app uses `HashRouter` so that routes still work when a page is refreshed on static hosting.
