@@ -1,3 +1,4 @@
+import Button from './Button'
 import './ErrorMessage.css'
 
 interface ErrorMessageProps {
@@ -11,9 +12,9 @@ function ErrorMessage({ message, onRetry }: ErrorMessageProps) {
     <div className="error-message" role="alert">
       <p>{message}</p>
       {onRetry && (
-        <button type="button" onClick={onRetry}>
+        <Button variant="secondary" onClick={onRetry}>
           Try again
-        </button>
+        </Button>
       )}
     </div>
   )
