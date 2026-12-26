@@ -22,7 +22,7 @@ function MovieDetailPage() {
       {state.status === 'success' && (
         <>
           <WatchedBadge watched={state.data.watched} />
-          <p>{state.data.description}</p>
+          {state.data.description && <p>{state.data.description}</p>}
           <dl className="movie-facts">
             <dt>Genre</dt>
             <dd>{state.data.genre}</dd>
