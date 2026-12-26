@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
-import './FormField.css'
+import { fieldErrorProps } from '../utils/fieldErrorProps'
+import FieldWrapper from './FieldWrapper'
 
 interface FormFieldProps extends ComponentProps<'input'> {
   id: string
@@ -8,24 +9,10 @@ interface FormFieldProps extends ComponentProps<'input'> {
 }
 
 function FormField({ id, label, error, ...inputProps }: FormFieldProps) {
-  const errorId = `${id}-error`
-
   return (
-    <div className="form-field">
-      <label htmlFor={id}>{label}</label>
-      {/* aria-describedby makes screen readers read the error along with the field */}
-      <input
-        {...inputProps}
-        id={id}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-      />
-      {error && (
-        <p id={errorId} className="form-field-error">
-          {error}
-        </p>
-      )}
-    </div>
+    <FieldWrapper id={id} label={label} error={error}>
+      <input {...inputProps} id={id} {...fieldErrorProps(id, error)} />
+    </FieldWrapper>
   )
 }
 

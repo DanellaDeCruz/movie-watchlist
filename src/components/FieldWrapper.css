@@ -7,7 +7,9 @@
   font-weight: 600;
 }
 
-.form-field input {
+.form-field input,
+.form-field select,
+.form-field textarea {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
@@ -16,7 +18,7 @@
   font: inherit;
 }
 
-.form-field input[aria-invalid='true'] {
+.form-field [aria-invalid='true'] {
   border-color: #b91c1c;
 }
 
