@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { useSessionExpiry } from '../hooks/useSessionExpiry'
 import { useAuthStore } from '../store/authStore'
 import Button from './Button'
+import Notification from './Notification'
 import './Layout.css'
 
 import type { MouseEvent } from 'react'
@@ -62,6 +63,8 @@ function Layout() {
           </ul>
         </nav>
       </header>
+
+      <Notification />
 
       <main id="main-content" className="site-main" tabIndex={-1}>
         <Outlet />
