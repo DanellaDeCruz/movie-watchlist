@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import './Button.css'
 
 interface ButtonProps extends ComponentProps<'button'> {
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'secondary' | 'danger'
 }
 
 // type defaults to 'button' because a plain <button> inside a form would submit it
