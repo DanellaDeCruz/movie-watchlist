@@ -1,4 +1,4 @@
-import { toMovieInput, validateMovie } from './movieValidation'
+import { toFormValues, toMovieInput, validateMovie } from './movieValidation'
 import type { MovieFormValues } from './movieValidation'
 
 const validValues: MovieFormValues = {
@@ -56,4 +56,13 @@ it('converts text to numbers and trims spaces', () => {
 it('saves no rating when it is blank or the movie is unwatched', () => {
   expect(toMovieInput({ ...validValues, rating: '' }).rating).toBeNull()
   expect(toMovieInput({ ...validValues, watched: false }).rating).toBeNull()
+})
+
+it.each([
+  ['watched and rated', true, 8],
+  ['watched but not rated', true, null],
+  ['unwatched', false, null],
+])('keeps the same data when a %s movie goes through the form', (_, watched, rating) => {
+  const input = { ...toMovieInput(validValues), watched, rating }
+  expect(toMovieInput(toFormValues({ ...input, id: 'm01' }))).toEqual(input)
 })

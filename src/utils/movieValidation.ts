@@ -1,4 +1,4 @@
-import type { Genre, MovieInput } from '../types/movie'
+import type { Genre, Movie, MovieInput } from '../types/movie'
 
 /** What the form holds while the user types. Inputs give text, so numbers start as strings. */
 export interface MovieFormValues {
@@ -59,6 +59,19 @@ export function validateMovie(values: MovieFormValues): MovieErrors {
   }
 
   return errors
+}
+
+/** Turns a saved movie into form values, so the edit form can start pre-filled. */
+export function toFormValues(movie: Movie): MovieFormValues {
+  return {
+    title: movie.title,
+    genre: movie.genre,
+    year: String(movie.year),
+    runtime: String(movie.runtime),
+    rating: movie.rating === null ? '' : String(movie.rating),
+    watched: movie.watched,
+    description: movie.description,
+  }
 }
 
 /** Turns valid form values into the data the movie service expects. */
