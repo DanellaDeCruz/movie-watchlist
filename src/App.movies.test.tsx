@@ -97,3 +97,39 @@ it('shows an error instead of the form when the movie does not exist', async () 
   expect(await screen.findByRole('alert')).toHaveTextContent('Movie not found')
   expect(screen.queryByLabelText('Title')).not.toBeInTheDocument()
 })
+
+it('deletes a movie only after the user confirms', async () => {
+  const user = userEvent.setup()
+  render(
+    <MemoryRouter initialEntries={['/movies/m01']}>
+      <App />
+    </MemoryRouter>,
+  )
+
+  await user.click(await screen.findByRole('button', { name: 'Delete movie' }))
+  await user.click(screen.getByRole('button', { name: 'Cancel' }))
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Inception' })).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Delete movie' }))
+  await user.click(screen.getByRole('button', { name: 'Delete' }))
+
+  // It was the only movie, so the list is now empty
+  expect(await screen.findByText('Inception was deleted.')).toBeInTheDocument()
+  expect(await screen.findByText('No movies yet')).toBeInTheDocument()
+})
+
+it('hides edit and delete from logged-out users', async () => {
+  useAuthStore.setState({ session: null })
+  render(
+    <MemoryRouter initialEntries={['/movies/m01']}>
+      <App />
+    </MemoryRouter>,
+  )
+
+  expect(
+    await screen.findByRole('link', { name: 'Log in to edit or delete this movie' }),
+  ).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Delete movie' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Edit movie' })).not.toBeInTheDocument()
+})

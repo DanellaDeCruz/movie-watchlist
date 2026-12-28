@@ -12,3 +12,10 @@
 .movie-facts dd {
   margin: 0;
 }
+
+.movie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
