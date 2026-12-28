@@ -61,3 +61,39 @@ it('adds a movie, confirms it and shows it in the list', async () => {
   expect(await screen.findByRole('link', { name: 'Arrival' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Inception' })).toBeInTheDocument()
 })
+
+it('edits a movie from a pre-filled form', async () => {
+  const user = userEvent.setup()
+  render(
+    <MemoryRouter initialEntries={['/movies/m01/edit']}>
+      <App />
+    </MemoryRouter>,
+  )
+
+  const title = await screen.findByLabelText('Title')
+  expect(title).toHaveValue('Inception')
+  expect(screen.getByLabelText('Genre')).toHaveValue('Sci-Fi')
+  expect(screen.getByLabelText('Year')).toHaveValue('2010')
+  expect(screen.getByLabelText('Runtime (minutes)')).toHaveValue('148')
+  expect(screen.getByLabelText(/rating/i)).toHaveValue('9')
+
+  await user.clear(title)
+  await user.type(title, 'Inception (Director Cut)')
+  await user.click(screen.getByRole('button', { name: 'Save changes' }))
+
+  expect(await screen.findByText('Inception (Director Cut) was updated.')).toBeInTheDocument()
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Inception (Director Cut)' }),
+  ).toBeInTheDocument()
+})
+
+it('shows an error instead of the form when the movie does not exist', async () => {
+  render(
+    <MemoryRouter initialEntries={['/movies/unknown/edit']}>
+      <App />
+    </MemoryRouter>,
+  )
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Movie not found')
+  expect(screen.queryByLabelText('Title')).not.toBeInTheDocument()
+})
