@@ -1,0 +1,6 @@
+/* Four columns on a laptop, fewer as the screen gets narrower */
+.movie-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}

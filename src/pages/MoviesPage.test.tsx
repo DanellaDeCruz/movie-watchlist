@@ -56,3 +56,29 @@ it('shows the empty state when there are no movies', async () => {
 
   expect(await screen.findByRole('heading', { name: 'No movies yet' })).toBeInTheDocument()
 })
+
+it('filters the list, then shows everything again when the filters are cleared', async () => {
+  const user = userEvent.setup()
+  const coco: Movie = {
+    ...inception,
+    id: 'm02',
+    title: 'Coco',
+    genre: 'Animation',
+    rating: null,
+    watched: false,
+  }
+  vi.mocked(getMovies).mockResolvedValue([inception, coco])
+  renderPage()
+
+  await user.type(await screen.findByLabelText('Search by title'), 'inc')
+  expect(screen.getByText('Showing 1 of 2 movies')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Inception' })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Coco' })).not.toBeInTheDocument()
+
+  await user.selectOptions(screen.getByLabelText('Status'), 'To watch')
+  expect(screen.getByRole('heading', { name: 'No movies match your filters' })).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Clear filters' }))
+  expect(screen.getByText('Showing 2 of 2 movies')).toBeInTheDocument()
+  expect(screen.getByLabelText('Search by title')).toHaveValue('')
+})
