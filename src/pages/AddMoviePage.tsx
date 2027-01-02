@@ -1,10 +1,12 @@
 import { useNavigate } from 'react-router'
 import MovieForm from '../components/MovieForm'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { createMovie } from '../services/movieService'
 import { useNotificationStore } from '../store/notificationStore'
 import type { MovieInput } from '../types/movie'
 
 function AddMoviePage() {
+  usePageTitle('Add a movie')
   const navigate = useNavigate()
   const showNotification = useNotificationStore((state) => state.showNotification)
 

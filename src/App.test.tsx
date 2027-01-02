@@ -20,4 +20,5 @@ it('shows the home page at /', () => {
 it('shows the not-found page for an unknown route', () => {
   renderAt('/this-does-not-exist')
   expect(screen.getByRole('heading', { level: 1, name: /page not found/i })).toBeInTheDocument()
+  expect(document.title).toBe('Page not found | Movie Watchlist')
 })

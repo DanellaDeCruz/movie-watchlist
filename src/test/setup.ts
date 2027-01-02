@@ -9,3 +9,6 @@ HTMLDialogElement.prototype.showModal = function () {
 HTMLDialogElement.prototype.close = function () {
   this.open = false
 }
+
+// jsdom can't scroll, so this stops it reporting an error on every page change
+window.scrollTo = () => {}

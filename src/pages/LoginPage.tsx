@@ -4,12 +4,14 @@ import { Navigate, useLocation } from 'react-router'
 import Button from '../components/Button'
 import ErrorMessage from '../components/ErrorMessage'
 import FormField from '../components/FormField'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../services/authService'
 import { useAuthStore } from '../store/authStore'
 import { validateLogin } from '../utils/loginValidation'
 import './LoginPage.css'
 
 function LoginPage() {
+  usePageTitle('Log in')
   const session = useAuthStore((state) => state.session)
   const login = useAuthStore((state) => state.login)
 

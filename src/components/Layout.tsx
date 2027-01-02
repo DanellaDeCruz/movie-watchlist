@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router'
+import { useScrollToTop } from '../hooks/useScrollToTop'
 import { useSessionExpiry } from '../hooks/useSessionExpiry'
 import { useAuthStore } from '../store/authStore'
 import Button from './Button'
@@ -19,6 +20,7 @@ function Layout() {
   const logout = useAuthStore((state) => state.logout)
   const navigate = useNavigate()
   useSessionExpiry()
+  useScrollToTop()
 
   function handleLogout() {
     logout()

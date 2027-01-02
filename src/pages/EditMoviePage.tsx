@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import ErrorMessage from '../components/ErrorMessage'
 import LoadingSpinner from '../components/LoadingSpinner'
 import MovieForm from '../components/MovieForm'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useMovie } from '../hooks/useMovies'
 import { updateMovie } from '../services/movieService'
 import { useNotificationStore } from '../store/notificationStore'
@@ -9,6 +10,7 @@ import type { MovieInput } from '../types/movie'
 import { toFormValues } from '../utils/movieValidation'
 
 function EditMoviePage() {
+  usePageTitle('Edit movie')
   const { id = '' } = useParams<{ id: string }>()
   const { state, retry } = useMovie(id)
   const navigate = useNavigate()
@@ -24,9 +26,11 @@ function EditMoviePage() {
   return (
     <section>
       {state.status === 'error' ? (
-        <Link to="/movies">Back to movies</Link>
+        <Link to="/movies" className="text-link">Back to movies</Link>
       ) : (
-        <Link to={`/movies/${id}`}>Cancel and go back</Link>
+        <Link to={`/movies/${id}`} className="text-link">
+          Cancel and go back
+        </Link>
       )}
       <h1>Edit movie</h1>
 

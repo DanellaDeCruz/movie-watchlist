@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import Button from '../components/Button'
+import ButtonLink from '../components/ButtonLink'
 import ConfirmDialog from '../components/ConfirmDialog'
 import ErrorMessage from '../components/ErrorMessage'
 import LoadingSpinner from '../components/LoadingSpinner'
 import WatchedBadge from '../components/WatchedBadge'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useMovie } from '../hooks/useMovies'
 import { deleteMovie } from '../services/movieService'
 import { useAuthStore } from '../store/authStore'
@@ -22,6 +24,9 @@ function MovieDetailPage() {
   // Only this page needs to know if the dialog is open, so it stays in local state
   const [confirmingDelete, setConfirmingDelete] = useState(false)
 
+  const heading = state.status === 'success' ? state.data.title : 'Movie details'
+  usePageTitle(heading)
+
   // ConfirmDialog shows the error if deleteMovie fails
   async function handleDelete(movie: Movie) {
     await deleteMovie(movie.id)
@@ -32,8 +37,10 @@ function MovieDetailPage() {
 
   return (
     <section>
-      <Link to="/movies">Back to movies</Link>
-      <h1>{state.status === 'success' ? state.data.title : 'Movie details'}</h1>
+      <Link to="/movies" className="text-link">
+        Back to movies
+      </Link>
+      <h1>{heading}</h1>
 
       {state.status === 'loading' && <LoadingSpinner label="Loading movie..." />}
 
@@ -55,13 +62,15 @@ function MovieDetailPage() {
           </dl>
           {session ? (
             <div className="movie-actions">
-              <Link to={`/movies/${id}/edit`}>Edit movie</Link>
+              <ButtonLink to={`/movies/${id}/edit`} variant="secondary">
+                Edit movie
+              </ButtonLink>
               <Button variant="danger" onClick={() => setConfirmingDelete(true)}>
                 Delete movie
               </Button>
             </div>
           ) : (
-            <Link to="/login" state={{ from: `/movies/${id}` }}>
+            <Link to="/login" state={{ from: `/movies/${id}` }} className="text-link">
               Log in to edit or delete this movie
             </Link>
           )}
