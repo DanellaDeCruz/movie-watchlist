@@ -48,6 +48,8 @@
 }
 
 .nav-list a {
+  display: inline-block;
+  padding: 0.5rem 0;
   color: #e5e7eb;
   text-decoration: none;
 }
@@ -72,4 +74,9 @@
   background: #f3f4f6;
   font-size: 0.875rem;
   text-align: center;
+}
+
+/* The default blue focus ring is too dark to see on the header */
+.site-header :focus-visible {
+  outline-color: #fff;
 }

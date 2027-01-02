@@ -9,3 +9,15 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
 }
+
+/* One clear focus ring for keyboard users on every link, button and field */
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Links that stand on their own get extra height, so they are easier to tap */
+.text-link {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
