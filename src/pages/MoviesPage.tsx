@@ -6,11 +6,12 @@ import ErrorMessage from '../components/ErrorMessage'
 import LoadingSpinner from '../components/LoadingSpinner'
 import MovieCard from '../components/MovieCard'
 import MovieFilterBar from '../components/MovieFilterBar'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useMovies } from '../hooks/useMovies'
 import { applyFilters, DEFAULT_FILTERS } from '../utils/movieFilters'
-import './MoviesPage.css'
 
 function MoviesPage() {
+  usePageTitle('Movies')
   const { state, retry } = useMovies()
   const [filters, setFilters] = useState(DEFAULT_FILTERS)
 
@@ -28,7 +29,7 @@ function MoviesPage() {
 
       {state.status === 'success' && allMovies.length === 0 && (
         <EmptyState title="No movies yet">
-          <Link to="/movies/new">Add your first movie</Link>
+          <Link to="/movies/new" className="text-link">Add your first movie</Link>
         </EmptyState>
       )}
 

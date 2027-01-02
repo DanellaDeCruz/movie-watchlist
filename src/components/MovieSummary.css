@@ -1,0 +1,27 @@
+.movie-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+/* column-reverse shows the number above its label, while the HTML keeps
+   the label first so screen readers say what the number means */
+.movie-summary-item {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 1rem 0.5rem;
+  border-radius: 0.5rem;
+  background: #f3f4f6;
+  text-align: center;
+}
+
+.movie-summary-item dt {
+  color: #4b5563;
+}
+
+.movie-summary-item dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
